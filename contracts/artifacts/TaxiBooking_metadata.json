@@ -1,0 +1,59 @@
+{
+	"compiler": {
+		"version": "0.8.20+commit.a1b79de6"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "status",
+				"outputs": [
+					{
+						"internalType": "enum TaxiBooking.RideStatus",
+						"name": "",
+						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"TaxiBooking.sol": "TaxiBooking"
+		},
+		"evmVersion": "shanghai",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"TaxiBooking.sol": {
+			"keccak256": "0x422b59b1cce649697029bb395ef7e112a05a59083afb5e56e2ec0cfc28be0e4c",
+			"license": "UNLICENSED",
+			"urls": [
+				"bzz-raw://cfbd2ee499534ad872cc46bededf54e85670429947142da97081a14a5afd793e",
+				"dweb:/ipfs/QmaXmPbzqJW92BEfmK1hNB3afUzgStmRBBpDGXhEPsLSGB"
+			]
+		}
+	},
+	"version": 1
+}

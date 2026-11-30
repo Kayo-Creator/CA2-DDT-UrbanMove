@@ -1,0 +1,10 @@
+{
+  "TaxiBooking.sol": {
+    "__sources__": {
+      "TaxiBooking.sol": {
+        "content": "// SPDX-License-Identifier: UNLICENSED\r\npragma solidity 0.8.20;\r\n\r\ncontract TaxiBooking {\r\n    enum RideStatus { NotBooked, Booked, Accepted, Paid }\r\n\r\n    RideStatus public status;\r\n\r\n\r\n    address public passenger;\r\naddress public driver;\r\nuint256 public fare;\r\n\r\nfunction bookRide(address selectedDriver) external payable {\r\n    require(status == RideStatus.NotBooked, \"Ride already booked\");\r\n    require(msg.value > 0, \"Send a fare deposit\");\r\n    require(selectedDriver != address(0), \"Enter a driver address\");\r\n    require(selectedDriver != msg.sender, \"Driver must be a different account\");\r\n\r\n    passenger = msg.sender;\r\n    driver = selectedDriver;\r\n    fare = msg.value;\r\n    status = RideStatus.Booked;\r\n}\r\n    \r\n    \r\n}",
+        "file": "TaxiBooking.sol"
+      }
+    }
+  }
+}
