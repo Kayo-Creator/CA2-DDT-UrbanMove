@@ -22,21 +22,21 @@ function bookRide(address selectedDriver) external payable {
     status = RideStatus.Booked;
 }
 
-    address public passenger;
-address public driver;
-uint256 public fare;
+ 
+    
+   function acceptRide() external {
+    require(status == RideStatus.Booked, "Ride must be awaiting acceptance");
+    require(msg.sender == driver, "Only the selected driver can accept");
 
-function bookRide(address selectedDriver) external payable {
-    require(status == RideStatus.NotBooked, "Ride already booked");
-    require(msg.value > 0, "Send a fare deposit");
-    require(selectedDriver != address(0), "Enter a driver address");
-    require(selectedDriver != msg.sender, "Driver must be a different account");
+    status = RideStatus.Accepted;
+} 
+function completeRide() external {
+    require(status == RideStatus.Accepted, "Driver must accept the ride first");
+    require(msg.sender == passenger, "Only the passenger can complete the ride");
 
-    passenger = msg.sender;
-    driver = selectedDriver;
-    fare = msg.value;
-    status = RideStatus.Booked;
+    status = RideStatus.Paid;
+
+    (bool sent, ) = payable(driver).call{value: fare}("");
+    require(sent, "Fare transfer failed");
 }
-    
-    
 }

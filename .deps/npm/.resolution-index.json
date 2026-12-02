@@ -1,0 +1,10 @@
+{
+  "contracts/TaxiBooking.sol": {
+    "__sources__": {
+      "contracts/TaxiBooking.sol": {
+        "content": "// SPDX-License-Identifier: UNLICENSED\r\npragma solidity 0.8.20;\r\n\r\ncontract TaxiBooking {\r\n    enum RideStatus { NotBooked, Booked, Accepted, Paid }\r\n\r\n    RideStatus public status;\r\n\r\naddress public passenger;\r\naddress public driver;\r\nuint256 public fare;\r\n\r\nfunction bookRide(address selectedDriver) external payable {\r\n    require(status == RideStatus.NotBooked, \"Ride already booked\");\r\n    require(msg.value > 0, \"Send a fare deposit\");\r\n    require(selectedDriver != address(0), \"Enter a driver address\");\r\n    require(selectedDriver != msg.sender, \"Driver must be a different account\");\r\n\r\n    passenger = msg.sender;\r\n    driver = selectedDriver;\r\n    fare = msg.value;\r\n    status = RideStatus.Booked;\r\n}\r\n\r\n \r\n    \r\n   function acceptRide() external {\r\n    require(status == RideStatus.Booked, \"Ride must be awaiting acceptance\");\r\n    require(msg.sender == driver, \"Only the selected driver can accept\");\r\n\r\n    status = RideStatus.Accepted;\r\n} \r\nfunction completeRide() external {\r\n    require(status == RideStatus.Accepted, \"Driver must accept the ride first\");\r\n    require(msg.sender == passenger, \"Only the passenger can complete the ride\");\r\n\r\n    status = RideStatus.Paid;\r\n\r\n    (bool sent, ) = payable(driver).call{value: fare}(\"\");\r\n    require(sent, \"Fare transfer failed\");\r\n}\r\n}",
+        "file": "contracts/TaxiBooking.sol"
+      }
+    }
+  }
+}
